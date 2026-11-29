@@ -289,7 +289,6 @@ machine-wide reorg):
 
 - LazyVim as the base configuration
 - LSP support for multiple languages
-- Custom keybindings for VSCode compatibility
 - Inlay hints (inline types and parameter names) start hidden; toggle them with `<leader>uh`
 - Hybrid (relative) line numbers in the editor and in the Snacks file explorer
 
