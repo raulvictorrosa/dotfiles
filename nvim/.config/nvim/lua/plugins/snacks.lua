@@ -27,6 +27,9 @@ return {
         explorer = {
           hidden = true, -- Show hidden files in the file explorer
           ignored = true, -- Show files ignored by git in the file explorer
+          -- Preview (P) stays hidden until toggled, then covers the editor window instead of
+          -- opening below the file list.
+          layout = { preset = "sidebar", preview = "main", hidden = { "preview" } },
           win = {
             list = {
               -- Hybrid line numbers, as in the editor, so counts like 5j / 3k are easy to read.
