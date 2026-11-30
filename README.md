@@ -276,6 +276,68 @@ machine-wide reorg):
   (config under `.config/`, data/state/cache under their respective XDG dirs)
   — no changes needed.
 
+#### Still outside XDG on macOS (pending)
+
+A Mac cannot be made fully XDG. XDG is a freedesktop.org convention; native
+macOS apps keep their data in `~/Library`, as Apple's guidelines ask. The goal
+here is limited to command-line tools that allow another location. None of the
+moves below are applied yet. Moving a folder also means moving its existing
+content, so do one tool at a time.
+
+**Stays in `$HOME`:**
+
+- `~/.zshenv` — it is what points zsh to `ZDOTDIR` (kept as a Stow link)
+- `~/.ssh` — OpenSSH's per-user files
+- `~/Library`, `~/.Trash`, `~/.DS_Store`, `~/.CFUserTextEncoding` — managed by macOS
+- `~/.bashrc`, `~/.profile` and other Bash startup files
+- `~/.bun` — listed as unsupported by [xdg-ninja](https://github.com/b3nj5m1n/xdg-ninja)
+
+**Movable, setting confirmed in the tool's local manual, help or script:**
+
+| Path | Setting |
+|---|---|
+| `~/.lesshst` | `less` 668 documents `$XDG_STATE_HOME/lesshst`; `LESSHISTFILE` overrides it |
+| `~/.gnupg` | `GNUPGHOME` |
+| `~/.kube` | `KUBECONFIG` for the config file, `kubectl --cache-dir` for the cache |
+| `~/.node_repl_history` | `NODE_REPL_HISTORY` |
+| `~/.terminfo` | `TERMINFO` |
+| `.zsh_sessions` (Apple Terminal) | `SHELL_SESSIONS_DISABLE=1` turns it off; it already follows `ZDOTDIR` |
+
+**Movable according to [xdg-ninja](https://github.com/b3nj5m1n/xdg-ninja)** (a
+community list, not checked against vendor docs). These paths were reported by
+`xdg-ninja` 0.2.0.2, installed from the Brewfile; run it again to refresh:
+
+| Path | Suggestion |
+|---|---|
+| `~/.npmrc`, `~/.npm` | `NPM_CONFIG_USERCONFIG`; `cache=` in that npmrc |
+| `~/.cargo`, `~/.rustup` | `CARGO_HOME`, `RUSTUP_HOME` (check mise's Rust setup first) |
+| `~/.android` | `ANDROID_USER_HOME` (`adb` needs an extra workaround) |
+| `~/.gradle` | `GRADLE_USER_HOME` |
+| `~/.docker` | `DOCKER_CONFIG` |
+| `~/.dotnet` | `DOTNET_CLI_HOME` |
+| `~/.nuget/packages` | `NUGET_PACKAGES` |
+| `~/.azure`, `~/.azure-devops` | `AZURE_CONFIG_DIR`, `AZURE_DEVOPS_CACHE_DIR` |
+| `~/.sonarlint` | `SONARLINT_USER_HOME` |
+| `~/.condarc` | move to `$XDG_CONFIG_HOME/conda/.condarc` |
+| `~/.cups` | move to `$XDG_CONFIG_HOME/cups` |
+| `~/.ideavimrc` | move to `$XDG_CONFIG_HOME/ideavim/ideavimrc` |
+| `~/.fzf.zsh`, `~/.fzf.bash` | move them and update the `source` line in `.zshrc` |
+| `~/.bash_history` | `HISTFILE` |
+
+**No fix according to xdg-ninja:** `~/.anydesk`, `~/.bun`, `~/.sdirs`,
+`~/.mongodb`, `~/.swiftpm`, `~/.vscode`, `~/.net`,
+`~/.conda/environments.txt`, `~/.kube` (only the settings in the table above)
+and, on macOS, `~/.trash`.
+
+It also warns that `XDG_RUNTIME_DIR` is not set. Its recommended value,
+`/run/user/$UID`, is a Linux path.
+
+**Not reported by that version:** `~/.claude` (`CLAUDE_CONFIG_DIR`), `~/.codex`
+(`CODEX_HOME`) and the folders of other AI tools; check them by hand.
+
+**Possible leftovers:** `~/.zsh_history`, `~/.zsh_sessions` and `~/.viminfo` may
+predate the current setup; check their content before deleting them.
+
 ### SketchyBar Features
 
 - CPU and memory monitoring
