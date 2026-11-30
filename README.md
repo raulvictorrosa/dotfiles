@@ -92,7 +92,7 @@ Client-confidential project files (e.g. work projects outside personal ones) are
 curl -fsSL https://raw.githubusercontent.com/raulvictorrosa/dotfiles/main/install.sh | bash
 ```
 
-[`install.sh`](install.sh) clones the repo to `~/dotfiles` (override with `DOTFILES_DIR`), installs Git and Stow if missing (with Homebrew on macOS, or `pacman`, `apt-get` or `dnf` on Linux), links the packages and creates `git/.config/git/config.local` from the example. Running it again is safe: an existing clone is reused and **not** pulled. It never overwrites your files; packages with conflicts are listed at the end so you can move the files and run it again.
+[`install.sh`](install.sh) clones the repo to `~/dotfiles` (override with `DOTFILES_DIR`), installs Git and Stow if missing (with Homebrew on macOS, or `pacman`, `apt-get` or `dnf` on Linux), links the packages and creates `git/.config/git/config.local` from the example. Running it again is safe: an existing clone is reused and **not** pulled. It never replaces config files that already exist on your machine; packages with conflicts are listed at the end so you can move the files and run it again.
 
 The script links **configs**; it does not install the programs that read them. Apart from Git, Stow and Homebrew, software comes only from the Brewfile (`--brew`, macOS). On macOS it also builds `skhd-utils` with `mise run skhd-build`, which needs mise and the Xcode Command Line Tools; without them it prints a warning and carries on.
 
@@ -198,7 +198,8 @@ git clone https://github.com/raulvictorrosa/dotfiles.git ~/dotfiles
 
 ### Shell Experience
 
-- **Dracula theme** throughout most applications; **Catppuccin Mocha** in btop and the Herdr desktop app
+- **Catppuccin** as the theme (mostly Mocha, with Latte as the light variant in Ghostty, Zed
+  and Yazi)
 - **Starship** prompt with git integration
 - **Antidote** for static, fast plugin management (replacing Zinit)
 - **VI mode** enabled in zsh
@@ -357,7 +358,8 @@ predate the current setup; check their content before deleting them.
 
 ### Terminal Features
 
-- Dracula colorscheme across all terminals
+- Catppuccin in Ghostty (Latte in light mode, Mocha in dark mode); Catppuccin Mocha in the Kitty
+  and WezTerm configs
 - JetBrains Mono Nerd Font
 - Custom font sizes and settings optimized for each terminal
 
