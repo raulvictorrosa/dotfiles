@@ -92,7 +92,7 @@ _zsh_cached_eval_init mise activate zsh
 command -v wt >/dev/null 2>&1 && _zsh_cached_eval_init wt config shell init zsh
 
 # fzf -- a command-line fuzzy finder
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+[ -f "$XDG_CONFIG_HOME/fzf/fzf.zsh" ] && source "$XDG_CONFIG_HOME/fzf/fzf.zsh"   # `fzf/install --xdg`
 # Catppuccin Mocha palette (github.com/catppuccin/fzf) — also picked up by anything
 # else that shells out to fzf. Its selected-bg color is left out: it needs fzf 0.52+.
 export FZF_DEFAULT_OPTS="--color=fg:#cdd6f4,bg:#1e1e2e,hl:#f38ba8 --color=fg+:#cdd6f4,bg+:#313244,hl+:#f38ba8 --color=info:#cba6f7,prompt:#cba6f7,pointer:#f5e0dc --color=marker:#b4befe,spinner:#f5e0dc,header:#f38ba8 --color=border:#6c7086,label:#cdd6f4"

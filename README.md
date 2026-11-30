@@ -278,13 +278,54 @@ machine-wide reorg):
   (config under `.config/`, data/state/cache under their respective XDG dirs)
   — no changes needed.
 
+#### Command-line tool files moved out of `$HOME`
+
+| Old path               | New path                             | Set by                    |
+| ---------------------- | ------------------------------------ | ------------------------- |
+| `~/.lesshst`           | `$XDG_STATE_HOME/lesshst`            | `LESSHISTFILE`            |
+| `~/.node_repl_history` | `$XDG_STATE_HOME/node_repl_history`  | `NODE_REPL_HISTORY`       |
+| `~/.npm`               | `$XDG_CACHE_HOME/npm`                | `NPM_CONFIG_CACHE`        |
+| `~/.nuget/packages`    | `$XDG_CACHE_HOME/nuget/packages`     | `NUGET_PACKAGES`          |
+| `~/.fzf.zsh`           | `$XDG_CONFIG_HOME/fzf/fzf.zsh`       | `source` line in `.zshrc` |
+| `~/.ideavimrc`         | `$XDG_CONFIG_HOME/ideavim/ideavimrc` | read natively by IdeaVim  |
+
+The variables live in `zsh/.config/zsh/.zshenv`. Apps opened from the Dock may
+not see them and can create the old cache folders again.
+
+The installer does not move existing files. To move them, open a new terminal so
+the variables are set, then run only the lines for the paths you have:
+
+```bash
+mv -n ~/.lesshst "$LESSHISTFILE"
+mv -n ~/.node_repl_history "$NODE_REPL_HISTORY"
+mkdir -p "$NUGET_PACKAGES" && rmdir "$NUGET_PACKAGES" && mv ~/.nuget/packages "$NUGET_PACKAGES"
+mkdir -p "$XDG_CONFIG_HOME/fzf" && mv -n ~/.fzf.zsh "$XDG_CONFIG_HOME/fzf/fzf.zsh"
+mkdir -p "$XDG_CONFIG_HOME/ideavim" && mv -n ~/.ideavimrc "$XDG_CONFIG_HOME/ideavim/ideavimrc"
+```
+
+`~/.npm` is only a cache: npm fills the new folder as needed. Delete the old one
+after closing every app that runs something from it. On a new machine,
+`$(brew --prefix)/opt/fzf/install --xdg` creates the fzf script in the new place.
+After moving NuGet packages, run `dotnet restore` in existing projects.
+
 #### Still outside XDG on macOS (pending)
 
 A Mac cannot be made fully XDG. XDG is a freedesktop.org convention; native
 macOS apps keep their data in `~/Library`, as Apple's guidelines ask. The goal
 here is limited to command-line tools that allow another location. None of the
-moves below are applied yet. Moving a folder also means moving its existing
+moves below are applied. Moving a folder also means moving its existing
 content, so do one tool at a time.
+
+**Left in place on purpose**, although the tool allows another location:
+
+- `~/.cargo`, `~/.rustup` — MCP server configs, mise's Rust links and the Bash
+  startup files point to `~/.cargo` by absolute path
+- `~/.dotnet` — `DOTNET_CLI_HOME` also moves where `NuGet.Config` is read from
+  (seen with SDK 10.0.302)
+- `~/.npmrc` — it can hold registry logins, and apps opened from the Dock may not
+  see `NPM_CONFIG_USERCONFIG`
+- `~/.gradle`, `~/.sonarlint`, `~/.android` — used by editor extensions or need
+  extra workarounds, so the move was not verified
 
 **Stays in `$HOME`:**
 
@@ -296,35 +337,25 @@ content, so do one tool at a time.
 
 **Movable, setting confirmed in the tool's local manual, help or script:**
 
-| Path                             | Setting                                                                     |
-| -------------------------------- | --------------------------------------------------------------------------- |
-| `~/.lesshst`                     | `less` 668 documents `$XDG_STATE_HOME/lesshst`; `LESSHISTFILE` overrides it |
-| `~/.gnupg`                       | `GNUPGHOME`                                                                 |
-| `~/.kube`                        | `KUBECONFIG` for the config file, `kubectl --cache-dir` for the cache       |
-| `~/.node_repl_history`           | `NODE_REPL_HISTORY`                                                         |
-| `~/.terminfo`                    | `TERMINFO`                                                                  |
-| `.zsh_sessions` (Apple Terminal) | `SHELL_SESSIONS_DISABLE=1` turns it off; it already follows `ZDOTDIR`       |
+| Path                             | Setting                                                               |
+| -------------------------------- | --------------------------------------------------------------------- |
+| `~/.gnupg`                       | `GNUPGHOME`                                                           |
+| `~/.kube`                        | `KUBECONFIG` for the config file, `kubectl --cache-dir` for the cache |
+| `~/.terminfo`                    | `TERMINFO`                                                            |
+| `.zsh_sessions` (Apple Terminal) | `SHELL_SESSIONS_DISABLE=1` turns it off; it already follows `ZDOTDIR` |
 
 **Movable according to [xdg-ninja](https://github.com/b3nj5m1n/xdg-ninja)** (a
 community list, not checked against vendor docs). These paths were reported by
 `xdg-ninja` 0.2.0.2, installed from the Brewfile; run it again to refresh:
 
-| Path                          | Suggestion                                                  |
-| ----------------------------- | ----------------------------------------------------------- |
-| `~/.npmrc`, `~/.npm`          | `NPM_CONFIG_USERCONFIG`; `cache=` in that npmrc             |
-| `~/.cargo`, `~/.rustup`       | `CARGO_HOME`, `RUSTUP_HOME` (check mise's Rust setup first) |
-| `~/.android`                  | `ANDROID_USER_HOME` (`adb` needs an extra workaround)       |
-| `~/.gradle`                   | `GRADLE_USER_HOME`                                          |
-| `~/.docker`                   | `DOCKER_CONFIG`                                             |
-| `~/.dotnet`                   | `DOTNET_CLI_HOME`                                           |
-| `~/.nuget/packages`           | `NUGET_PACKAGES`                                            |
-| `~/.azure`, `~/.azure-devops` | `AZURE_CONFIG_DIR`, `AZURE_DEVOPS_CACHE_DIR`                |
-| `~/.sonarlint`                | `SONARLINT_USER_HOME`                                       |
-| `~/.condarc`                  | move to `$XDG_CONFIG_HOME/conda/.condarc`                   |
-| `~/.cups`                     | move to `$XDG_CONFIG_HOME/cups`                             |
-| `~/.ideavimrc`                | move to `$XDG_CONFIG_HOME/ideavim/ideavimrc`                |
-| `~/.fzf.zsh`, `~/.fzf.bash`   | move them and update the `source` line in `.zshrc`          |
-| `~/.bash_history`             | `HISTFILE`                                                  |
+| Path                          | Suggestion                                   |
+| ----------------------------- | -------------------------------------------- |
+| `~/.docker`                   | `DOCKER_CONFIG`                              |
+| `~/.azure`, `~/.azure-devops` | `AZURE_CONFIG_DIR`, `AZURE_DEVOPS_CACHE_DIR` |
+| `~/.condarc`                  | move to `$XDG_CONFIG_HOME/conda/.condarc`    |
+| `~/.cups`                     | move to `$XDG_CONFIG_HOME/cups`              |
+| `~/.fzf.bash`                 | move it and update the Bash startup file     |
+| `~/.bash_history`             | `HISTFILE`                                   |
 
 **No fix according to xdg-ninja:** `~/.anydesk`, `~/.bun`, `~/.sdirs`,
 `~/.mongodb`, `~/.swiftpm`, `~/.vscode`, `~/.net`,

@@ -16,6 +16,13 @@ export HISTFILE="$XDG_STATE_HOME/zsh/history"
 export HISTSIZE=50000
 export SAVEHIST=50000
 
+# Keep command-line tool files out of $HOME. The README lists what still stays
+# there and how to move existing files.
+export LESSHISTFILE="$XDG_STATE_HOME/lesshst"
+export NODE_REPL_HISTORY="$XDG_STATE_HOME/node_repl_history"
+export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
+export NUGET_PACKAGES="$XDG_CACHE_HOME/nuget/packages"
+
 # Machine-local variables (work project ids, per-machine paths) go in the
 # untracked .zshenv.local next to this file, never here: the repo is public.
 [[ ! -r "$ZDOTDIR/.zshenv.local" ]] || source "$ZDOTDIR/.zshenv.local"
