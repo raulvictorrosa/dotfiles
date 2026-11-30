@@ -1,4 +1,4 @@
 theme = "catppuccin-mocha"
-mode = "auto"
+mode = "split"
 line_numbers = true
 wrap_lines = false
