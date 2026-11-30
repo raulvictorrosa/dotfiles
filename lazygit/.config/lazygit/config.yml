@@ -1,4 +1,7 @@
 git:
   diffRenderers:
     - colorArg: always
+      # git-delta here, although Hunk is the git pager: with Hunk 0.25.0, focusing a file's diff
+      # (Enter) falls back to the raw git diff. TODO: retest `hunk pager --mode split` once Hunk
+      # supports that view.
       command: delta --dark --paging=never --side-by-side
