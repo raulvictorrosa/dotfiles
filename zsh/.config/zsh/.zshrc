@@ -6,9 +6,10 @@
 # (${ZDOTDIR:-$HOME}/.zsh_history, 2000, 1000) — reassert the XDG-based
 # values .zshenv already set, since /etc/zshrc clobbers them for every
 # interactive shell.
-export HISTFILE="$XDG_STATE_HOME/zsh/history"
-export HISTSIZE=50000
-export SAVEHIST=50000
+HISTFILE="$XDG_STATE_HOME/zsh/history"
+HISTSIZE=50000
+SAVEHIST=50000
+typeset +x HISTFILE HISTSIZE SAVEHIST # not for child processes, see .zshenv
 
 # ------------------------------------------------------------------
 # Plugins — antidote (static bundle, see .zsh_plugins.txt). Only 3

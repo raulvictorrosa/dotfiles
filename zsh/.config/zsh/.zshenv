@@ -12,9 +12,12 @@ export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 
 [[ -d "$XDG_STATE_HOME/zsh" ]] || mkdir -p "$XDG_STATE_HOME/zsh"
-export HISTFILE="$XDG_STATE_HOME/zsh/history"
-export HISTSIZE=50000
-export SAVEHIST=50000
+HISTFILE="$XDG_STATE_HOME/zsh/history"
+HISTSIZE=50000
+SAVEHIST=50000
+# Not exported: a Bash started from zsh would use this file too, and could cut it
+# down to its own size limit. `+x` also drops an export inherited from the parent.
+typeset +x HISTFILE HISTSIZE SAVEHIST
 
 # Keep command-line tool files out of $HOME. The README lists what still stays
 # there and how to move existing files.
