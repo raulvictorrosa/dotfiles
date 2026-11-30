@@ -57,7 +57,7 @@ Client-confidential project files (e.g. work projects outside personal ones) are
 - **Aerospace**: Tiling window manager (macOS) — tracked but currently unused; still in beta and was causing lag, may revisit later
 - **Amethyst**: Alternative tiling window manager (macOS - reference only)
 
-👆 *[Quick setup: Jump to installation guide](#installation)*
+👆 _[Quick setup: Jump to installation guide](#installation)_
 
 ### 📦 Package Management
 
@@ -269,7 +269,7 @@ machine-wide reorg):
 
 - **zsh**: `XDG_*` variables already set by the machine are kept; the usual defaults apply otherwise.
 - **zsh**: env vars (`XDG_*`, `HISTFILE`) live in `zsh/.zshenv`, sourced by
-  *every* zsh invocation — not just interactive ones, unlike `.zshrc`. Shell
+  _every_ zsh invocation — not just interactive ones, unlike `.zshrc`. Shell
   history lives at `$XDG_STATE_HOME/zsh/history` instead of `~/.zsh_history`.
 - **git**: config relocated to `$XDG_CONFIG_HOME/git/` (see Git Configuration
   above) instead of `~/.gitconfig`.
@@ -295,35 +295,35 @@ content, so do one tool at a time.
 
 **Movable, setting confirmed in the tool's local manual, help or script:**
 
-| Path | Setting |
-|---|---|
-| `~/.lesshst` | `less` 668 documents `$XDG_STATE_HOME/lesshst`; `LESSHISTFILE` overrides it |
-| `~/.gnupg` | `GNUPGHOME` |
-| `~/.kube` | `KUBECONFIG` for the config file, `kubectl --cache-dir` for the cache |
-| `~/.node_repl_history` | `NODE_REPL_HISTORY` |
-| `~/.terminfo` | `TERMINFO` |
-| `.zsh_sessions` (Apple Terminal) | `SHELL_SESSIONS_DISABLE=1` turns it off; it already follows `ZDOTDIR` |
+| Path                             | Setting                                                                     |
+| -------------------------------- | --------------------------------------------------------------------------- |
+| `~/.lesshst`                     | `less` 668 documents `$XDG_STATE_HOME/lesshst`; `LESSHISTFILE` overrides it |
+| `~/.gnupg`                       | `GNUPGHOME`                                                                 |
+| `~/.kube`                        | `KUBECONFIG` for the config file, `kubectl --cache-dir` for the cache       |
+| `~/.node_repl_history`           | `NODE_REPL_HISTORY`                                                         |
+| `~/.terminfo`                    | `TERMINFO`                                                                  |
+| `.zsh_sessions` (Apple Terminal) | `SHELL_SESSIONS_DISABLE=1` turns it off; it already follows `ZDOTDIR`       |
 
 **Movable according to [xdg-ninja](https://github.com/b3nj5m1n/xdg-ninja)** (a
 community list, not checked against vendor docs). These paths were reported by
 `xdg-ninja` 0.2.0.2, installed from the Brewfile; run it again to refresh:
 
-| Path | Suggestion |
-|---|---|
-| `~/.npmrc`, `~/.npm` | `NPM_CONFIG_USERCONFIG`; `cache=` in that npmrc |
-| `~/.cargo`, `~/.rustup` | `CARGO_HOME`, `RUSTUP_HOME` (check mise's Rust setup first) |
-| `~/.android` | `ANDROID_USER_HOME` (`adb` needs an extra workaround) |
-| `~/.gradle` | `GRADLE_USER_HOME` |
-| `~/.docker` | `DOCKER_CONFIG` |
-| `~/.dotnet` | `DOTNET_CLI_HOME` |
-| `~/.nuget/packages` | `NUGET_PACKAGES` |
-| `~/.azure`, `~/.azure-devops` | `AZURE_CONFIG_DIR`, `AZURE_DEVOPS_CACHE_DIR` |
-| `~/.sonarlint` | `SONARLINT_USER_HOME` |
-| `~/.condarc` | move to `$XDG_CONFIG_HOME/conda/.condarc` |
-| `~/.cups` | move to `$XDG_CONFIG_HOME/cups` |
-| `~/.ideavimrc` | move to `$XDG_CONFIG_HOME/ideavim/ideavimrc` |
-| `~/.fzf.zsh`, `~/.fzf.bash` | move them and update the `source` line in `.zshrc` |
-| `~/.bash_history` | `HISTFILE` |
+| Path                          | Suggestion                                                  |
+| ----------------------------- | ----------------------------------------------------------- |
+| `~/.npmrc`, `~/.npm`          | `NPM_CONFIG_USERCONFIG`; `cache=` in that npmrc             |
+| `~/.cargo`, `~/.rustup`       | `CARGO_HOME`, `RUSTUP_HOME` (check mise's Rust setup first) |
+| `~/.android`                  | `ANDROID_USER_HOME` (`adb` needs an extra workaround)       |
+| `~/.gradle`                   | `GRADLE_USER_HOME`                                          |
+| `~/.docker`                   | `DOCKER_CONFIG`                                             |
+| `~/.dotnet`                   | `DOTNET_CLI_HOME`                                           |
+| `~/.nuget/packages`           | `NUGET_PACKAGES`                                            |
+| `~/.azure`, `~/.azure-devops` | `AZURE_CONFIG_DIR`, `AZURE_DEVOPS_CACHE_DIR`                |
+| `~/.sonarlint`                | `SONARLINT_USER_HOME`                                       |
+| `~/.condarc`                  | move to `$XDG_CONFIG_HOME/conda/.condarc`                   |
+| `~/.cups`                     | move to `$XDG_CONFIG_HOME/cups`                             |
+| `~/.ideavimrc`                | move to `$XDG_CONFIG_HOME/ideavim/ideavimrc`                |
+| `~/.fzf.zsh`, `~/.fzf.bash`   | move them and update the `source` line in `.zshrc`          |
+| `~/.bash_history`             | `HISTFILE`                                                  |
 
 **No fix according to xdg-ninja:** `~/.anydesk`, `~/.bun`, `~/.sdirs`,
 `~/.mongodb`, `~/.swiftpm`, `~/.vscode`, `~/.net`,
