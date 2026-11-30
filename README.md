@@ -270,9 +270,14 @@ supports it (this is a scoped pass over dotfiles-managed tools, not a
 machine-wide reorg):
 
 - **zsh**: `XDG_*` variables already set by the machine are kept; the usual defaults apply otherwise.
-- **zsh**: env vars (`XDG_*`, `HISTFILE`) live in `zsh/.zshenv`, sourced by
-  _every_ zsh invocation — not just interactive ones, unlike `.zshrc`. Shell
-  history lives at `$XDG_STATE_HOME/zsh/history` instead of `~/.zsh_history`.
+- **zsh**: the `XDG_*` variables and the history settings live in
+  `zsh/.config/zsh/.zshenv`, sourced by _every_ zsh invocation — not just
+  interactive ones, unlike `.zshrc`. Shell history lives at
+  `$XDG_STATE_HOME/zsh/history` instead of `~/.zsh_history`.
+- **zsh**: `HISTFILE`, `HISTSIZE` and `SAVEHIST` are not exported. When they
+  were, a Bash started from zsh used the zsh history file, and could cut it down
+  to its own size limit. A command that reads `HISTFILE` from the environment
+  needs it passed, for example `HISTFILE="$HISTFILE" atuin import zsh`.
 - **git**: config relocated to `$XDG_CONFIG_HOME/git/` (see Git Configuration
   above) instead of `~/.gitconfig`.
 - **atuin, mise, lazygit, yazi, nvim, tmux**: already XDG-compliant natively
@@ -406,8 +411,12 @@ same variables there. What held them back on the Mac used for this setup:
 
 **Not applied on any system:**
 
-- **Bash** (`~/.bashrc`, `~/.profile`, `~/.bash_history`, `~/.fzf.bash`): moving
-  these needs Bash startup files, which this repository does not manage.
+- **Bash:** only zsh is configured here. xdg-ninja lists no way to move
+  `~/.bashrc`, `~/.bash_profile` and the other Bash startup files.
+  `~/.bash_history` and `~/.fzf.bash` can move, but that needs Bash settings,
+  which this repository does not manage.
+- **`~/.profile`:** other shells can read it too. xdg-ninja advises against
+  moving it if you are not sure it is unused.
 - **Apple Terminal sessions:** they already follow `ZDOTDIR`.
   `SHELL_SESSIONS_DISABLE=1` only turns the feature off.
 - **CUPS** (`~/.cups`): xdg-ninja suggests `$XDG_CONFIG_HOME/cups`, but neither
