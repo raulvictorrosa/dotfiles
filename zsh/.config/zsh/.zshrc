@@ -93,12 +93,12 @@ command -v wt >/dev/null 2>&1 && _zsh_cached_eval_init wt config shell init zsh
 
 # fzf -- a command-line fuzzy finder
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-# Dracula palette (draculatheme.com/fzf) — also picked up by anything else
-# that shells out to fzf.
-export FZF_DEFAULT_OPTS="--color=fg:#f8f8f2,bg:#282a36,hl:#bd93f9 --color=fg+:#f8f8f2,bg+:#44475a,hl+:#bd93f9 --color=info:#ffb86c,prompt:#50fa7b,pointer:#ff79c6 --color=marker:#ff79c6,spinner:#ffb86c,header:#6272a4"
+# Catppuccin Mocha palette (github.com/catppuccin/fzf) — also picked up by anything
+# else that shells out to fzf. Its selected-bg color is left out: it needs fzf 0.52+.
+export FZF_DEFAULT_OPTS="--color=fg:#cdd6f4,bg:#1e1e2e,hl:#f38ba8 --color=fg+:#cdd6f4,bg+:#313244,hl+:#f38ba8 --color=info:#cba6f7,prompt:#cba6f7,pointer:#f5e0dc --color=marker:#b4befe,spinner:#f5e0dc,header:#f38ba8 --color=border:#6c7086,label:#cdd6f4"
 
 # Broot is a better way to navigate directories, find files, and launch commands.
-[ -f $HOME/.config/broot/launcher/bash/br ] && source $HOME/.config/broot/launcher/bash/br
+[ -f $XDG_CONFIG_HOME/broot/launcher/bash/br ] && source $XDG_CONFIG_HOME/broot/launcher/bash/br
 
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
@@ -110,6 +110,7 @@ export FZF_DEFAULT_OPTS="--color=fg:#f8f8f2,bg:#282a36,hl:#bd93f9 --color=fg+:#f
 alias cat='bat'
 alias vim='nvim'
 alias trs='tmux rename-session'
+alias dotfiles='cd ~/dotfiles'
 
 # ------------------------------------------------------------------
 # Functions

@@ -11,6 +11,7 @@ call plug#begin('~/.vim/plugged')
 " List your plugins here
 
 " Theme
+Plug 'catppuccin/vim', { 'as': 'catppuccin', 'branch': 'main' }
 Plug 'dracula/vim', { 'as': 'dracula' }
 
 " core fzf plugin (required)
@@ -49,7 +50,10 @@ set relativenumber
 " ------------------------------
 " 4. Colorscheme
 " ------------------------------
-colorscheme dracula
+set termguicolors
+" silent! keeps Vim quiet until :PlugInstall has fetched the theme.
+silent! colorscheme catppuccin_mocha
+" colorscheme dracula
 
 " ------------------------------
 " 5. Key mappings (after leader + plugins are loaded)
