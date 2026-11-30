@@ -162,6 +162,8 @@ brew "watchman"
 brew "witr"
 # CLI for Git worktree management, designed for parallel AI agent workflows
 brew "worktrunk"
+# Check your $HOME for unwanted files and directories
+brew "xdg-ninja"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yazi"
 # Shell extension to navigate your filesystem faster
@@ -309,8 +311,6 @@ cask "warp"
 cask "whatsapp"
 # Multiplayer code editor
 cask "zed"
-# Multiplayer environment for coding with agents
-cask "zed-delta"
 # Open-source markdown editor
 cask "zettlr"
 vscode "adpyke.vscode-sql-formatter"
