@@ -3,7 +3,7 @@
 [core]
 	editor = nvim
 	; pager = delta                       # Syntax-highlighted diff pager (switch back if hunk does not work out)
-	pager = hunk pager --mode split
+	pager = hunk pager
 [init]
 	defaultBranch = main
 [interactive]
