@@ -6,9 +6,10 @@
 # (${ZDOTDIR:-$HOME}/.zsh_history, 2000, 1000) — reassert the XDG-based
 # values .zshenv already set, since /etc/zshrc clobbers them for every
 # interactive shell.
-export HISTFILE="$XDG_STATE_HOME/zsh/history"
-export HISTSIZE=50000
-export SAVEHIST=50000
+HISTFILE="$XDG_STATE_HOME/zsh/history"
+HISTSIZE=50000
+SAVEHIST=50000
+typeset +x HISTFILE HISTSIZE SAVEHIST # not for child processes, see .zshenv
 
 # ------------------------------------------------------------------
 # Plugins — antidote (static bundle, see .zsh_plugins.txt). Only 3
@@ -32,7 +33,7 @@ compdef() { _zsh_deferred_compdefs+=("$*") }
 # `antidote load`. Docker Desktop's settings UI checks ~/.zshrc for its own
 # literal marker snippet and will claim completions aren't installed even
 # though they're wired up here — that check is cosmetic, safe to dismiss.
-fpath=($HOME/.docker/completions $fpath)
+fpath=(${DOCKER_CONFIG:-$HOME/.docker}/completions $fpath)
 
 # `brew --prefix` resolves correctly across Apple Silicon (/opt/homebrew),
 # Intel Mac (/usr/local), and Linuxbrew (/home/linuxbrew/.linuxbrew); the
@@ -92,7 +93,11 @@ _zsh_cached_eval_init mise activate zsh
 command -v wt >/dev/null 2>&1 && _zsh_cached_eval_init wt config shell init zsh
 
 # fzf -- a command-line fuzzy finder
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+# The script `fzf/install --xdg` writes; ~/.fzf.zsh still works until it is moved.
+_fzf_script="$XDG_CONFIG_HOME/fzf/fzf.zsh"
+[ -f "$_fzf_script" ] || _fzf_script="$HOME/.fzf.zsh"
+[ -f "$_fzf_script" ] && source "$_fzf_script"
+unset _fzf_script
 # Catppuccin Mocha palette (github.com/catppuccin/fzf) — also picked up by anything
 # else that shells out to fzf. Its selected-bg color is left out: it needs fzf 0.52+.
 export FZF_DEFAULT_OPTS="--color=fg:#cdd6f4,bg:#1e1e2e,hl:#f38ba8 --color=fg+:#cdd6f4,bg+:#313244,hl+:#f38ba8 --color=info:#cba6f7,prompt:#cba6f7,pointer:#f5e0dc --color=marker:#b4befe,spinner:#f5e0dc,header:#f38ba8 --color=border:#6c7086,label:#cdd6f4"
