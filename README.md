@@ -358,8 +358,7 @@ predate the current setup; check their content before deleting them.
 
 ### Terminal Features
 
-- Catppuccin in Ghostty (Latte in light mode, Mocha in dark mode); Catppuccin Mocha in the Kitty
-  and WezTerm configs
+- Catppuccin in Ghostty (Latte in light mode, Mocha in dark mode)
 - JetBrains Mono Nerd Font
 - Custom font sizes and settings optimized for each terminal
 
