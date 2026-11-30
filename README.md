@@ -229,7 +229,8 @@ lives under `$XDG_CONFIG_HOME/git/` (native git XDG fallback — only used
 when `~/.gitconfig` doesn't exist, which is why it's important not to
 recreate one):
 
-- `git/.config/git/config` — shared settings: delta pager, default branch, merge strategy
+- `git/.config/git/config` — shared settings: Hunk pager in split view (delta still colors
+  `git add -p`), default branch, merge strategy
 - `git/.config/git/ignore` — global ignores (`.DS_Store`, swap files)
 - `~/.config/git/config.local` — machine-specific identity, **not committed**
 
