@@ -296,8 +296,9 @@ machine-wide reorg):
 | `~/.ideavimrc`         | `$XDG_CONFIG_HOME/ideavim/ideavimrc` | read natively by IdeaVim  |
 | `~/.condarc`           | `$XDG_CONFIG_HOME/conda/.condarc`    | read natively by conda    |
 
-The variables live in `zsh/.config/zsh/.zshenv`. Apps opened from the Dock may
-not see them and can create the old cache folders again.
+The variables live in `zsh/.config/zsh/.zshenv`, and a value already set is
+kept. Apps opened from the Dock may not see them and can create the old cache
+folders again.
 
 The installer does not move existing files. To move them, open a new terminal so
 the variables are set, then run only the lines for the paths you have:

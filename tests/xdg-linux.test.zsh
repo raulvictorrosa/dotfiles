@@ -48,5 +48,10 @@ check 'a Docker folder without config.json hides nothing' "$(run $docker 'print 
 touch $docker/.config/docker/config.json
 check 'Docker moves once config.json is there' "$(run $docker 'print $DOCKER_CONFIG')" $docker/.config/docker
 
+# .zshenv itself: zsh reads it from ZDOTDIR.
+check '.zshenv keeps a value already set' \
+  "$(env -i HOME=$new PATH=/usr/bin:/bin ZDOTDIR=${script:h} NUGET_PACKAGES=/opt/nuget zsh -c 'print $NUGET_PACKAGES')" \
+  /opt/nuget
+
 (( failed )) && exit 1
 print 'xdg-linux.zsh: all checks passed'
