@@ -301,7 +301,9 @@ kept. Apps opened from the Dock may not see them and can create the old cache
 folders again.
 
 The installer does not move existing files. To move them, open a new terminal so
-the variables are set, then run only the lines for the paths you have:
+the variables are set, then run only the lines for the paths you have. `mv -n`
+does not overwrite and may not say so: if the old path is still there
+afterwards, the new file already existed, so compare the two.
 
 ```bash
 mv -n ~/.lesshst "$LESSHISTFILE"
