@@ -41,6 +41,8 @@ fpath=(${DOCKER_CONFIG:-$HOME/.docker}/completions $fpath)
 # own non-brew install method).
 if command -v brew >/dev/null 2>&1; then
   source "$(brew --prefix)/opt/antidote/share/antidote/antidote.zsh"
+elif [[ -f "$XDG_DATA_HOME/antidote/antidote.zsh" ]]; then
+  source "$XDG_DATA_HOME/antidote/antidote.zsh"
 elif [[ -f "$HOME/.antidote/antidote.zsh" ]]; then
   source "$HOME/.antidote/antidote.zsh"
 fi
