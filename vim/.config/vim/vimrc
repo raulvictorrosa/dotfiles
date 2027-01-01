@@ -7,7 +7,22 @@ let g:maplocalleader = ','
 " ------------------------------
 " 2. Plugin setup
 " ------------------------------
-call plug#begin('~/.vim/plugged')
+" Linux: keep plugins and viminfo in the XDG folders, unless they are already in
+" the old places.
+let s:plugged = '~/.vim/plugged'
+if has('linux')
+  let s:data = (empty($XDG_DATA_HOME) ? $HOME . '/.local/share' : $XDG_DATA_HOME) . '/vim'
+  if isdirectory(s:data . '/plugged') || !isdirectory(expand(s:plugged))
+    let s:plugged = s:data . '/plugged'
+  endif
+  let s:state = (empty($XDG_STATE_HOME) ? $HOME . '/.local/state' : $XDG_STATE_HOME) . '/vim'
+  if filereadable(s:state . '/viminfo') || !filereadable(expand('~/.viminfo'))
+    call mkdir(s:state, 'p')
+    let &viminfofile = s:state . '/viminfo'
+  endif
+endif
+
+call plug#begin(s:plugged)
 " List your plugins here
 
 " Theme
