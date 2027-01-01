@@ -20,11 +20,11 @@ SAVEHIST=50000
 typeset +x HISTFILE HISTSIZE SAVEHIST
 
 # Keep command-line tool files out of $HOME. The README lists what still stays
-# there and how to move existing files.
-export LESSHISTFILE="$XDG_STATE_HOME/lesshst"
-export NODE_REPL_HISTORY="$XDG_STATE_HOME/node_repl_history"
-export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
-export NUGET_PACKAGES="$XDG_CACHE_HOME/nuget/packages"
+# there and how to move existing files. A value already set is kept.
+export LESSHISTFILE="${LESSHISTFILE:-$XDG_STATE_HOME/lesshst}"
+export NODE_REPL_HISTORY="${NODE_REPL_HISTORY:-$XDG_STATE_HOME/node_repl_history}"
+export NPM_CONFIG_CACHE="${NPM_CONFIG_CACHE:-$XDG_CACHE_HOME/npm}"
+export NUGET_PACKAGES="${NUGET_PACKAGES:-$XDG_CACHE_HOME/nuget/packages}"
 # Linux moves more tools, but only where that hides no existing data.
 [[ $OSTYPE != linux* ]] || source "$ZDOTDIR/xdg-linux.zsh"
 
