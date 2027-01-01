@@ -27,7 +27,10 @@ _xdg SONARLINT_USER_HOME    $XDG_DATA_HOME/sonarlint       $HOME/.sonarlint
 # adb keeps its keys in ~/.android even with this set (seen with adb 37.0.1).
 _xdg ANDROID_USER_HOME      $XDG_DATA_HOME/android         $HOME/.android
 # Containers, Kubernetes and Azure
-_xdg DOCKER_CONFIG          $XDG_CONFIG_HOME/docker        $HOME/.docker
+# Rootless Docker keeps daemon.json in ~/.config/docker, so that folder alone
+# does not mean the client moved there. Its config.json does.
+[[ -e $HOME/.docker && ! -e $XDG_CONFIG_HOME/docker/config.json ]] ||
+  _xdg DOCKER_CONFIG        $XDG_CONFIG_HOME/docker        $HOME/.docker
 _xdg KUBECONFIG             $XDG_CONFIG_HOME/kube/config   $HOME/.kube
 _xdg KUBECACHEDIR           $XDG_CACHE_HOME/kube           $HOME/.kube
 _xdg AZURE_CONFIG_DIR       $XDG_DATA_HOME/azure           $HOME/.azure

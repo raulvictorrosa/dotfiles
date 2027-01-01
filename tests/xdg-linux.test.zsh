@@ -42,5 +42,11 @@ check 'new folder wins once it exists' "$(run $old 'print $CARGO_HOME')" $old/.l
 
 check 'a value already set is kept' "$(run $new 'print $CARGO_HOME' CARGO_HOME=/opt/cargo)" /opt/cargo
 
+docker=$tmp/docker
+mkdir -p $docker/.docker $docker/.config/docker
+check 'a Docker folder without config.json hides nothing' "$(run $docker 'print ${DOCKER_CONFIG-unset}')" unset
+touch $docker/.config/docker/config.json
+check 'Docker moves once config.json is there' "$(run $docker 'print $DOCKER_CONFIG')" $docker/.config/docker
+
 (( failed )) && exit 1
 print 'xdg-linux.zsh: all checks passed'

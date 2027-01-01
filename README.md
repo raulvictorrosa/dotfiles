@@ -326,7 +326,9 @@ until the new file exists. On a new Mac, this creates it without editing `.zshrc
 hold keys, logins or toolchains, so each setting applies only when the new
 location already exists **or** nothing is at the old one. A variable that is
 already set is left alone. A new machine therefore uses the XDG paths, and
-existing data stays visible.
+existing data stays visible. Docker is stricter: while `~/.docker` exists, it
+moves only once `$XDG_CONFIG_HOME/docker/config.json` does, because rootless
+Docker uses that folder for `daemon.json`.
 
 | Old path            | New path                         | Set by                   |
 | ------------------- | -------------------------------- | ------------------------ |
